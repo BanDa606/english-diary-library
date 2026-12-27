@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>我的英语日记积累库</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#64748b;--blue:#2563eb;--blue-soft:#eff6ff;--green:#059669;--green-soft:#ecfdf5;--orange:#f97316;--orange-soft:#fff7ed;--red:#dc2626;--red-soft:#fef2f2;--line:#e5e7eb;--shadow:0 14px 34px rgba(15,23,42,.08)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eef2ff,#f8fafc 45%,#ecfdf5);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 16px 60px}header,.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow);margin-bottom:18px}
+h1{margin:0 0 8px;font-size:clamp(25px,4vw,36px)}h2{margin:0 0 14px;font-size:21px}h3{margin:18px 0 10px;font-size:17px}.sub{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button{border:0;border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px;cursor:pointer}.primary{background:var(--blue);color:#fff}.secondary{background:var(--blue-soft);color:var(--blue)}.green{background:var(--green-soft);color:var(--green)}.orange{background:var(--orange-soft);color:var(--orange)}.danger{background:var(--red-soft);color:var(--red)}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:11px 13px;font:inherit;outline:none;background:#fff}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.grid{display:grid;grid-template-columns:280px 1fr;gap:18px}.sidebar{position:sticky;top:16px;align-self:start}.diary-item{border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:10px 0;cursor:pointer;background:#fff}.diary-item.active{border-color:var(--blue);background:var(--blue-soft)}.diary-date{font-weight:900}.diary-title{color:var(--muted);font-size:13px;margin-top:2px}
+.diary-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.badge{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;background:var(--green-soft);color:var(--green)}
+.audio-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.audio-row button{padding:7px 12px;font-size:13px}audio{width:100%;margin:8px 0}
+.photo{max-width:100%;border-radius:16px;border:1px solid var(--line);margin:10px 0}.photo-empty{border:1px dashed #cbd5e1;border-radius:16px;padding:22px;text-align:center;color:var(--muted);background:#f8fafc}
+.text-block{border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;background:#fff}.label{font-size:13px;font-weight:900;color:var(--blue);margin-bottom:6px}.original{color:#475569}.corrected{font-size:17px;font-weight:750}.zh{color:var(--muted);font-size:14px}
+.sentence{border:1px solid var(--line);border-radius:15px;padding:13px 14px;margin:10px 0;background:#fff;transition:.15s}.sentence.active{border-color:var(--blue);background:var(--blue-soft)}.sentence-en{font-weight:800;cursor:pointer}.sentence-zh{color:var(--muted);font-size:13px;margin-top:4px}.sentence-actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}.sentence-actions button{padding:6px 11px;font-size:12px}
+table{width:100%;border-collapse:collapse;margin-top:10px;overflow:hidden;border-radius:14px}th,td{border-bottom:1px solid var(--line);padding:10px 11px;text-align:left;vertical-align:top;font-size:14px}th{background:#f8fafc;font-weight:900}.err-original{color:var(--red);font-weight:800}.err-correct{color:var(--green);font-weight:800}.type{white-space:nowrap}.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.word{border:1px solid var(--line);border-radius:15px;padding:12px 14px;background:#fff}.word b{font-size:16px;cursor:pointer}.phonetic{color:var(--blue);font-size:13px;margin-left:7px}.word p{margin:3px 0 0;color:var(--muted);font-size:14px}
+.recorder{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fbfdff}.recorder-status{font-size:14px;color:var(--muted);margin:8px 0}.recording-item{border-top:1px solid var(--line);padding:12px 0}.recording-item:first-of-type{border-top:0}.recording-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.recording-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.note{background:var(--orange-soft);color:#9a3412;border-radius:15px;padding:13px 15px;font-size:14px;margin-top:14px}.empty{color:var(--muted);padding:20px;text-align:center}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.sidebar{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>我的英语日记积累库</h1>
+    <p class="sub">每天一篇：手写稿、纠错、标准朗读、逐句点读、单词点读、整篇跟读录音和纠音记录。</p>
+    <div class="controls">
+      <input id="search" placeholder="搜索日期、句子、单词或错误类型" style="max-width:360px" />
+      <button class="secondary" id="toggleZh">隐藏中文</button>
+      <select id="rate" style="width:120px"><option value="0.8">0.8×</option><option value="1" selected>1.0×</option><option value="1.1">1.1×</option></select>
+    </div>
+  </header>
+
+  <div class="grid">
+    <aside class="card sidebar">
+      <h2>日记列表</h2>
+      <div id="diaryList"></div>
+    </aside>
+    <main id="detail"></main>
+  </div>
+  <p class="footer">录音保存在当前浏览器；重要录音请导出备份。音频和照片路径需保持不变。</p>
+</div>
+
+<script src="data.js"></script>
+<script>
+const audio = new Audio();
+let currentId = DIARIES[0]?.id;
+let playingAll = false;
+let currentSentence = -1;
+let mediaRecorder = null;
+let chunks = [];
+let recording = false;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const storageKey = "english-diary-recordings-v1";
+const notesKey = "english-diary-pronunciation-notes-v1";
+
+function loadJSON(key, fallback){ try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } }
+function saveJSON(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+function getRecordings(id){ return loadJSON(storageKey, {})[id] || []; }
+function setRecordings(id, list){ const all=loadJSON(storageKey,{}); all[id]=list; saveJSON(storageKey,all); }
+function getNotes(id){ return loadJSON(notesKey,{})[id] || []; }
+function setNotes(id, list){ const all=loadJSON(notesKey,{}); all[id]=list; saveJSON(notesKey,all); }
+
+let playToken = 0;
+let pendingPlay = null;
+function playWhenReady(token, onEnd){
+  if(token !== playToken) return;
+  audio.playbackRate = parseFloat($("#rate").value);
+  const playPromise = audio.play();
+  if(playPromise && playPromise.catch){
+    playPromise.catch(err => {
+      if(token !== playToken || err.name === "AbortError") return;
+      if(err.name === "NotAllowedError"){
+        alert("浏览器阻止了自动播放，请再次点击播放按钮。");
+      }else{
+        alert("播放失败：" + err.message);
+      }
+    });
+  }
+}
+function speakFile(src, onEnd){
+  const token = ++playToken;
+  if(pendingPlay){ clearTimeout(pendingPlay); pendingPlay = null; }
+  audio.onended = null;
+  audio.onerror = null;
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.load();
+  audio.src = src;
+  audio.preload = "auto";
+  audio.onended = () => { if(token === playToken && onEnd) onEnd(); };
+  audio.onerror = () => { if(token === playToken) alert("音频加载失败：" + src); };
+  if(audio.readyState >= 2){
+    playWhenReady(token, onEnd);
+  }else{
+    const start = () => {
+      audio.removeEventListener("canplay", start);
+      if(token === playToken) playWhenReady(token, onEnd);
+    };
+    audio.addEventListener("canplay", start, {once:true});
+    pendingPlay = setTimeout(() => {
+      audio.removeEventListener("canplay", start);
+      if(token === playToken) playWhenReady(token, onEnd);
+    }, 1200);
+  }
+}
+function stopAudio(){
+  playToken++;
+  if(pendingPlay){ clearTimeout(pendingPlay); pendingPlay = null; }
+  playingAll=false;
+  audio.onended = null;
+  audio.pause();
+  audio.currentTime=0;
+  document.querySelectorAll(".sentence").forEach(x=>x.classList.remove("active"));
+}
+
+function renderList(){
+  const q = $("#search").value.trim().toLowerCase();
+  const list = DIARIES.filter(d => !q || [d.date,d.title,d.original,d.corrected,d.translation,JSON.stringify(d.errors),JSON.stringify(d.words)].join(" ").toLowerCase().includes(q));
+  $("#diaryList").innerHTML = list.length ? list.map(d => `
+    <div class="diary-item ${d.id===currentId?'active':''}" data-id="${esc(d.id)}">
+      <div class="diary-date">${esc(d.date)}</div>
+      <div class="diary-title">${esc(d.title || "英语日记")}</div>
+    </div>`).join("") : `<div class="empty">没有匹配的日记</div>`;
+  document.querySelectorAll(".diary-item").forEach(el => el.onclick = () => { currentId=el.dataset.id; stopAudio(); renderAll(); });
+}
+
+function renderDetail(){
+  const d = DIARIES.find(x=>x.id===currentId) || DIARIES[0];
+  if(!d){ $("#detail").innerHTML = `<div class="card empty">还没有日记。</div>`; return; }
+  const recs = getRecordings(d.id);
+  const notes = getNotes(d.id);
+  $("#detail").innerHTML = `
+  <article class="card">
+    <div class="diary-head">
+      <div><h2>${esc(d.date)}｜${esc(d.title || "英语日记")}</h2><p class="sub">日记 ID：${esc(d.id)}</p></div>
+      <span class="badge">已纠错</span>
+    </div>
+
+    <h3>手写稿</h3>
+    ${d.photo ? `<img class="photo" src="${esc(d.photo)}" alt="手写日记" />` : `<div class="photo-empty">暂无手写稿照片。下次可把照片放入 photos 文件夹，并在 data.js 中填写 photo 路径。</div>`}
+
+    <h3>原文与纠错版</h3>
+    <div class="text-block"><div class="label">手写识别原文</div><div class="original">${esc(d.original)}</div></div>
+    <div class="text-block"><div class="label">纠错版</div><div class="corrected">${esc(d.corrected)}</div></div>
+    <div class="text-block"><div class="label">中文意思</div><div class="zh">${esc(d.translation)}</div></div>
+
+    <h3>错误清单</h3>
+    <table><thead><tr><th>原文</th><th>修改</th><th>类型</th><th>原因</th></tr></thead><tbody>
+      ${d.errors.map(e=>`<tr><td class="err-original">${esc(e.original)}</td><td class="err-correct">${esc(e.corrected)}</td><td class="type">${esc(e.type)}</td><td>${esc(e.reason)}</td></tr>`).join("")}
+    </tbody></table>
+
+    <h3>整篇朗读</h3>
+    <div class="audio-row">
+      <button class="primary" id="playFull">播放整篇</button>
+      <button class="secondary" id="stopFull">停止</button>
+    </div>
+    <audio controls preload="none" src="audio/${esc(d.id)}-full.wav"></audio>
+
+    <h3>逐句点读</h3>
+    <div id="sentenceList">
+      ${d.sentences.map((s,i)=>`
+        <div class="sentence" data-i="${i}">
+          <div class="sentence-en">${esc(s)}</div>
+          <div class="sentence-zh">${esc(d.translation.split(/[。；]/)[i] || "")}</div>
+          <div class="sentence-actions">
+            <button class="secondary" data-action="play">播放这句</button>
+            <button class="green" data-action="slow">慢速</button>
+          </div>
+        </div>`).join("")}
+    </div>
+
+    <h3>单词点读</h3>
+    <div class="words">
+      ${d.words.map(w=>`
+        <div class="word">
+          <b data-word="${esc(w.word)}">${esc(w.word)}</b><span class="phonetic">${esc(w.phonetic)}</span>
+          <p>${esc(w.meaning)}</p>
+          <div class="sentence-actions"><button class="secondary" data-word-audio="${esc(w.audio)}">播放单词</button></div>
+        </div>`).join("")}
+    </div>
+
+    <h3>整篇跟读录音</h3>
+    <div class="recorder">
+      <div class="controls">
+        <button class="primary" id="startRec">开始录音</button>
+        <button class="danger" id="stopRec" disabled>停止录音</button>
+        <button class="secondary" id="exportRecs">导出录音备份</button>
+      </div>
+      <div class="recorder-status" id="recStatus">录音会保存在当前浏览器本地。</div>
+      <div id="recList">
+        ${recs.length ? recs.map((r,i)=>`
+          <div class="recording-item">
+            <div class="recording-meta"><strong>录音 ${i+1}</strong><span class="zh">${esc(r.time)}</span></div>
+            <audio controls src="${r.dataUrl}"></audio>
+            <div class="recording-actions">
+              <button class="danger" data-del-rec="${i}">删除</button>
+            </div>
+          </div>`).join("") : `<div class="zh">还没有录音。</div>`}
+      </div>
+    </div>
+
+    <h3>我的纠音记录</h3>
+    <div class="text-block">
+      <div id="noteList">${notes.length ? notes.map(n=>`<div style="margin:8px 0"><strong>${esc(n.time)}</strong><div>${esc(n.text)}</div></div>`).join("") : `<div class="zh">把录音发给豆包后，纠音结果会保存在这里。</div>`}</div>
+      <textarea id="noteInput" placeholder="也可以手动记录发音问题、重音、连读或停顿……" style="margin-top:10px"></textarea>
+      <div class="sentence-actions"><button class="green" id="saveNote">保存纠音记录</button></div>
+    </div>
+  </article>`;
+
+  $("#playFull").onclick = () => { playingAll=true; currentSentence=-1; speakFile(`audio/${d.id}-full.wav`); };
+  $("#stopFull").onclick = stopAudio;
+
+  document.querySelectorAll(".sentence").forEach(el=>{
+    const i = Number(el.dataset.i);
+    el.querySelector(".sentence-en").onclick = () => playSentence(i,false);
+    el.querySelector('[data-action="play"]').onclick = e => { e.stopPropagation(); playSentence(i,false); };
+    el.querySelector('[data-action="slow"]').onclick = e => { e.stopPropagation(); $("#rate").value="0.75"; playSentence(i,false); };
+  });
+
+  document.querySelectorAll("[data-word-audio]").forEach(btn=>btn.onclick=()=>speakFile(btn.dataset.wordAudio));
+  document.querySelectorAll("[data-word]").forEach(el=>el.onclick=()=>{ const w=d.words.find(x=>x.word===el.dataset.word); if(w) speakFile(w.audio); });
+
+  $("#startRec").onclick = startRecording;
+  $("#stopRec").onclick = stopRecording;
+  $("#exportRecs").onclick = exportRecordings;
+  document.querySelectorAll("[data-del-rec]").forEach(btn=>btn.onclick=()=>{
+    const list=getRecordings(d.id); list.splice(Number(btn.dataset.delRec),1); setRecordings(d.id,list); renderDetail();
+  });
+  $("#saveNote").onclick = () => {
+    const text=$("#noteInput").value.trim(); if(!text) return;
+    const list=getNotes(d.id); list.unshift({time:new Date().toLocaleString("zh-CN"),text}); setNotes(d.id,list); renderDetail();
+  };
+}
+
+function playSentence(i, autoNext){
+  const d=DIARIES.find(x=>x.id===currentId); if(!d) return;
+  playingAll=!!autoNext; currentSentence=i;
+  document.querySelectorAll(".sentence").forEach((el,n)=>el.classList.toggle("active",n===i));
+  speakFile(`audio/${d.id}-sentence-${String(i+1).padStart(2,"0")}.wav`, ()=>{
+    if(playingAll && i+1<d.sentences.length) playSentence(i+1,true);
+    else { playingAll=false; document.querySelectorAll(".sentence").forEach(x=>x.classList.remove("active")); }
+  });
+}
+
+async function startRecording(){
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    mediaRecorder = new MediaRecorder(stream); chunks=[];
+    mediaRecorder.ondataavailable = e => { if(e.data.size) chunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(chunks,{type:mediaRecorder.mimeType||"audio/webm"});
+      const reader=new FileReader();
+      reader.onloadend=()=>{
+        const list=getRecordings(currentId);
+        list.push({time:new Date().toLocaleString("zh-CN"),dataUrl:reader.result,type:blob.type});
+        setRecordings(currentId,list); renderDetail();
+      };
+      reader.readAsDataURL(blob);
+      stream.getTracks().forEach(t=>t.stop());
+    };
+    mediaRecorder.start(); recording=true;
+    $("#startRec").disabled=true; $("#stopRec").disabled=false;
+    $("#recStatus").textContent="正在录音……再次点击停止。";
+  }catch(err){ alert("无法访问麦克风："+err.message+"。请检查浏览器麦克风权限。"); }
+}
+function stopRecording(){ if(mediaRecorder && recording){ mediaRecorder.stop(); recording=false; $("#startRec").disabled=false; $("#stopRec").disabled=true; $("#recStatus").textContent="录音已保存。"; } }
+
+function exportRecordings(){
+  const list=getRecordings(currentId); if(!list.length){ alert("当前没有录音可导出。"); return; }
+  const d=DIARIES.find(x=>x.id===currentId);
+  const payload={diaryId:d.id,date:d.date,exportedAt:new Date().toISOString(),recordings:list};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`${d.id}-recordings.json`; a.click(); URL.revokeObjectURL(a.href);
+}
+
+$("#search").addEventListener("input",renderList);
+$("#rate").addEventListener("change",()=>{ audio.playbackRate=parseFloat($("#rate").value); });
+$("#toggleZh").onclick=e=>{ document.body.classList.toggle("hide-zh"); e.target.textContent=document.body.classList.contains("hide-zh")?"显示中文":"隐藏中文"; };
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") stopAudio(); });
+
+function renderAll(){ renderList(); renderDetail(); }
+renderAll();
+</script>
+<style>body.hide-zh .zh,body.hide-zh .sentence-zh{display:none}</style>
+</body>
+</html>
