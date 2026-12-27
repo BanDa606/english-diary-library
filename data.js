@@ -1,0 +1,63 @@
+const DIARIES = [
+  {
+    id: "2026-12-27",
+    date: "2026-12-27",
+    title: "我的第一篇英文日记",
+    photo: "",
+    original: "Today, I write my first diary in English. I plan to write english diary keep three month to improve my write skill. Of course it's one part of my English learning, I will learn speak, listen, read in the meantime. I join into English shows by Aily, but I don't want buy the class. I want to study English by myself. I know it's too difficult to me, but I want to try. My plan sees below: listen English video without word first time, then listen again with translate. And remember unknow word, then make sentence with the word. I speak out with follow the video, after then repeat.",
+    corrected: "Today, I wrote my first diary entry in English. I plan to write one diary entry in English every day for the next three months to improve my writing skills. Of course, this is only one part of my English learning. At the same time, I will also practice speaking, listening and reading. Today, I watched an English live stream hosted by Aili, but I don’t plan to buy his course. I want to learn English by myself. I know it is difficult for me, but I want to give it a try. My plan is as follows: First, listen to an English video without subtitles. Then, listen again with subtitles. Next, write down unfamiliar words and make sentences with them. After that, read along with the video. Finally, repeat what I hear.",
+    translation: "今天，我用英语写了第一篇日记。我计划在接下来的三个月里，每天用英语写一篇日记，以提高写作能力。当然，这只是我英语学习的一部分。同时，我也会练习说、听和读。今天，我看了一场艾力主讲的英语直播，但我不打算买他的课程。我想自学英语。我知道这对我来说很难，但我想尝试一下。我的计划如下：第一，听没有字幕的英语视频；然后，再听一遍有字幕的视频；接着，记下陌生单词并用这些单词造句；之后，跟着视频朗读；最后，复述我听到的内容。",
+    errors: [
+      { original: "write", corrected: "wrote", type: "时态", reason: "日记已经写完，用一般过去时更自然。" },
+      { original: "first diary", corrected: "first diary entry", type: "用词", reason: "diary 常指日记本，diary entry 指一篇日记。" },
+      { original: "english", corrected: "English", type: "大小写", reason: "语言名称首字母需要大写。" },
+      { original: "keep three month", corrected: "for the next three months", type: "介词与名词复数", reason: "表示持续一段时间用 for；three 后面的 month 用复数。" },
+      { original: "write skill", corrected: "writing skills", type: "词性", reason: "表示写作能力，用 writing skills。" },
+      { original: "learn speak", corrected: "practice speaking", type: "固定搭配", reason: "practice doing sth. 表示练习做某事；learn to speak 也可以。" },
+      { original: "in the meantime", corrected: "at the same time", type: "短语选择", reason: "这里强调说、听、读同时进行，at the same time 更贴合。" },
+      { original: "join into English shows", corrected: "watched an English live stream", type: "用词", reason: "观看直播用 watch；join into 不适合表达看节目。" },
+      { original: "want buy", corrected: "want to buy", type: "固定搭配", reason: "want to do sth.。" },
+      { original: "difficult to me", corrected: "difficult for me", type: "介词", reason: "表示“对某人来说困难”，用 difficult for sb.。" },
+      { original: "My plan sees below", corrected: "My plan is as follows", type: "固定表达", reason: "“计划如下”的地道说法是 My plan is as follows。" },
+      { original: "without word", corrected: "without subtitles", type: "用词", reason: "这里指没有字幕，subtitle 更准确。" },
+      { original: "with translate", corrected: "with subtitles / with translation", type: "词性", reason: "translate 是动词；translation 是名词。" },
+      { original: "unknow word", corrected: "unfamiliar words", type: "拼写与复数", reason: "“陌生单词”常用 unfamiliar words。" },
+      { original: "make sentence", corrected: "make sentences", type: "名词复数", reason: "造句通常用复数 sentences。" },
+      { original: "speak out with follow", corrected: "read along with the video", type: "固定搭配", reason: "跟着视频朗读用 read along with the video。" },
+      { original: "after then", corrected: "after that", type: "固定表达", reason: "after that 是正确的承接表达。" }
+    ],
+    sentences: [
+      "Today, I wrote my first diary entry in English.",
+      "I plan to write one diary entry in English every day for the next three months to improve my writing skills.",
+      "Of course, this is only one part of my English learning.",
+      "At the same time, I will also practice speaking, listening and reading.",
+      "Today, I watched an English live stream hosted by Aili, but I don’t plan to buy his course.",
+      "I want to learn English by myself.",
+      "I know it is difficult for me, but I want to give it a try.",
+      "My plan is as follows.",
+      "First, listen to an English video without subtitles.",
+      "Then, listen again with subtitles.",
+      "Next, write down unfamiliar words and make sentences with them.",
+      "After that, read along with the video.",
+      "Finally, repeat what I hear."
+    ],
+    words: [
+      { word: "diary entry", phonetic: "/ˈdaɪəri ˈentri/", meaning: "一篇日记；日记条目", audio: "words/diary-entry.mp3" },
+      { word: "improve", phonetic: "/ɪmˈpruːv/", meaning: "改善；提高", audio: "words/improve.mp3" },
+      { word: "writing skills", phonetic: "/ˈraɪtɪŋ skɪlz/", meaning: "写作能力", audio: "words/writing-skills.mp3" },
+      { word: "at the same time", phonetic: "/æt ðə seɪm taɪm/", meaning: "同时", audio: "words/at-the-same-time.mp3" },
+      { word: "live stream", phonetic: "/laɪv striːm/", meaning: "直播", audio: "words/live-stream.mp3" },
+      { word: "course", phonetic: "/kɔːrs/", meaning: "课程", audio: "words/course.mp3" },
+      { word: "by myself", phonetic: "/baɪ maɪˈself/", meaning: "独自；自学", audio: "words/by-myself.mp3" },
+      { word: "difficult", phonetic: "/ˈdɪfɪkəlt/", meaning: "困难的", audio: "words/difficult.mp3" },
+      { word: "give it a try", phonetic: "/ɡɪv ɪt ə traɪ/", meaning: "试一试", audio: "words/give-it-a-try.mp3" },
+      { word: "as follows", phonetic: "/æz ˈfoʊloʊz/", meaning: "如下", audio: "words/as-follows.mp3" },
+      { word: "subtitle", phonetic: "/ˈsʌbtaɪtl/", meaning: "字幕", audio: "words/subtitle.mp3" },
+      { word: "unfamiliar", phonetic: "/ˌʌnfəˈmɪliər/", meaning: "不熟悉的；陌生的", audio: "words/unfamiliar.mp3" },
+      { word: "make sentences", phonetic: "/meɪk ˈsentənsɪz/", meaning: "造句", audio: "words/make-sentences.mp3" },
+      { word: "read along", phonetic: "/riːd əˈlɔːŋ/", meaning: "跟读；跟着读", audio: "words/read-along.mp3" },
+      { word: "repeat", phonetic: "/rɪˈpiːt/", meaning: "重复；复述", audio: "words/repeat.mp3" }
+    ],
+    pronunciationNotes: []
+  }
+];
