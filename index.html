@@ -68,26 +68,51 @@ function getNotes(id){ return loadJSON(notesKey,{})[id] || []; }
 function setNotes(id, list){ const all=loadJSON(notesKey,{}); all[id]=list; saveJSON(notesKey,all); }
 
 let playToken = 0;
+let pendingPlay = null;
+function playWhenReady(token, onEnd){
+  if(token !== playToken) return;
+  audio.playbackRate = parseFloat($("#rate").value);
+  const playPromise = audio.play();
+  if(playPromise && playPromise.catch){
+    playPromise.catch(err => {
+      if(token !== playToken || err.name === "AbortError") return;
+      if(err.name === "NotAllowedError"){
+        alert("浏览器阻止了自动播放，请再次点击播放按钮。");
+      }else{
+        alert("播放失败：" + err.message);
+      }
+    });
+  }
+}
 function speakFile(src, onEnd){
   const token = ++playToken;
+  if(pendingPlay){ clearTimeout(pendingPlay); pendingPlay = null; }
   audio.onended = null;
   audio.onerror = null;
   audio.pause();
   audio.removeAttribute("src");
   audio.load();
   audio.src = src;
-  audio.playbackRate = parseFloat($("#rate").value);
+  audio.preload = "auto";
   audio.onended = () => { if(token === playToken && onEnd) onEnd(); };
   audio.onerror = () => { if(token === playToken) alert("音频加载失败：" + src); };
-  const playPromise = audio.play();
-  if(playPromise && playPromise.catch){
-    playPromise.catch(err => {
-      if(token === playToken && err.name !== "AbortError") alert("播放失败：" + err.message);
-    });
+  if(audio.readyState >= 2){
+    playWhenReady(token, onEnd);
+  }else{
+    const start = () => {
+      audio.removeEventListener("canplay", start);
+      if(token === playToken) playWhenReady(token, onEnd);
+    };
+    audio.addEventListener("canplay", start, {once:true});
+    pendingPlay = setTimeout(() => {
+      audio.removeEventListener("canplay", start);
+      if(token === playToken) playWhenReady(token, onEnd);
+    }, 1200);
   }
 }
 function stopAudio(){
   playToken++;
+  if(pendingPlay){ clearTimeout(pendingPlay); pendingPlay = null; }
   playingAll=false;
   audio.onended = null;
   audio.pause();
@@ -136,7 +161,7 @@ function renderDetail(){
       <button class="primary" id="playFull">播放整篇</button>
       <button class="secondary" id="stopFull">停止</button>
     </div>
-    <audio controls preload="none" src="audio/${esc(d.id)}-full.wav"></audio>
+    <audio controls preload="none" src="audio/${esc(d.id)}-full.mp3"></audio>
 
     <h3>逐句点读</h3>
     <div id="sentenceList">
@@ -189,7 +214,7 @@ function renderDetail(){
     </div>
   </article>`;
 
-  $("#playFull").onclick = () => { playingAll=true; currentSentence=-1; speakFile(`audio/${d.id}-full.wav`); };
+  $("#playFull").onclick = () => { playingAll=true; currentSentence=-1; speakFile(`audio/${d.id}-full.mp3`); };
   $("#stopFull").onclick = stopAudio;
 
   document.querySelectorAll(".sentence").forEach(el=>{
@@ -218,7 +243,7 @@ function playSentence(i, autoNext){
   const d=DIARIES.find(x=>x.id===currentId); if(!d) return;
   playingAll=!!autoNext; currentSentence=i;
   document.querySelectorAll(".sentence").forEach((el,n)=>el.classList.toggle("active",n===i));
-  speakFile(`audio/${d.id}-sentence-${String(i+1).padStart(2,"0")}.wav`, ()=>{
+  speakFile(`audio/${d.id}-sentence-${String(i+1).padStart(2,"0")}.mp3`, ()=>{
     if(playingAll && i+1<d.sentences.length) playSentence(i+1,true);
     else { playingAll=false; document.querySelectorAll(".sentence").forEach(x=>x.classList.remove("active")); }
   });
