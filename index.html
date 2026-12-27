@@ -67,15 +67,33 @@ function setRecordings(id, list){ const all=loadJSON(storageKey,{}); all[id]=lis
 function getNotes(id){ return loadJSON(notesKey,{})[id] || []; }
 function setNotes(id, list){ const all=loadJSON(notesKey,{}); all[id]=list; saveJSON(notesKey,all); }
 
+let playToken = 0;
 function speakFile(src, onEnd){
+  const token = ++playToken;
+  audio.onended = null;
+  audio.onerror = null;
   audio.pause();
+  audio.removeAttribute("src");
+  audio.load();
   audio.src = src;
   audio.playbackRate = parseFloat($("#rate").value);
-  audio.onended = () => { if(onEnd) onEnd(); };
-  audio.onerror = () => { alert("音频加载失败：" + src); };
-  audio.play().catch(err => alert("播放失败：" + err.message));
+  audio.onended = () => { if(token === playToken && onEnd) onEnd(); };
+  audio.onerror = () => { if(token === playToken) alert("音频加载失败：" + src); };
+  const playPromise = audio.play();
+  if(playPromise && playPromise.catch){
+    playPromise.catch(err => {
+      if(token === playToken && err.name !== "AbortError") alert("播放失败：" + err.message);
+    });
+  }
 }
-function stopAudio(){ playingAll=false; audio.pause(); audio.currentTime=0; document.querySelectorAll(".sentence").forEach(x=>x.classList.remove("active")); }
+function stopAudio(){
+  playToken++;
+  playingAll=false;
+  audio.onended = null;
+  audio.pause();
+  audio.currentTime=0;
+  document.querySelectorAll(".sentence").forEach(x=>x.classList.remove("active"));
+}
 
 function renderList(){
   const q = $("#search").value.trim().toLowerCase();
